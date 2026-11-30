@@ -1,0 +1,15 @@
+{
+  "schedule": "0 30 2 * * ?",
+  "name": "<daily-platform-snap-{now/d}>",
+  "repository": "cloud_snapshot_repo",
+  "config": {
+    "indices": ["platform-logs-*", "app-metrics-*"],
+    "ignore_unavailable": true,
+    "include_global_state": false
+  },
+  "retention": {
+    "expire_after": "30d",
+    "min_count": 7,
+    "max_count": 35
+  }
+}

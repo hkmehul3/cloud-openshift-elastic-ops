@@ -1,0 +1,45 @@
+services:
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.2
+    container_name: es01
+    environment:
+      - node.name=es01
+      - cluster.name=rs-local-es
+      - discovery.seed_hosts=es02
+      - cluster.initial_master_nodes=es01,es02
+      - xpack.security.enabled=false
+      - path.repo=/usr/share/elasticsearch/snapshots
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - esdata01:/usr/share/elasticsearch/data
+      - es_snapshots:/usr/share/elasticsearch/snapshots
+    ports:
+      - "9200:9200"
+
+  es02:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.2
+    container_name: es02
+    environment:
+      - node.name=es02
+      - cluster.name=rs-local-es
+      - discovery.seed_hosts=es01
+      - cluster.initial_master_nodes=es01,es02
+      - xpack.security.enabled=false
+      - path.repo=/usr/share/elasticsearch/snapshots
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - esdata02:/usr/share/elasticsearch/data
+      - es_snapshots:/usr/share/elasticsearch/snapshots
+
+volumes:
+  esdata01:
+  esdata02:
+  es_snapshots:

@@ -1,0 +1,31 @@
+{
+  "index_patterns": ["platform-logs-*"],
+  "data_stream": {},
+  "priority": 200,
+  "template": {
+    "settings": {
+      "index.lifecycle.name": "platform-logs-ilm",
+      "index.number_of_shards": 3,
+      "index.number_of_replicas": 1,
+      "index.refresh_interval": "30s",
+      "index.codec": "best_compression",
+      "index.translog.durability": "async",
+      "index.translog.sync_interval": "5s"
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "service": { "type": "keyword" },
+        "environment": { "type": "keyword" },
+        "cloud_provider": { "type": "keyword" },
+        "cluster_name": { "type": "keyword" },
+        "level": { "type": "keyword" },
+        "latency_ms": { "type": "float" },
+        "status_code": { "type": "integer" },
+        "trace_id": { "type": "keyword" },
+        "message": { "type": "text" }
+      }
+    }
+  }
+}
